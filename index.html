@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIDC Proprietário — André Finguer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant:ital,wght@0,700;1,700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #0B1F3A;
+  --navy2: #0F2847;
+  --navy3: #071628;
+  --gold:  #C4953A;
+  --gold2: #E8C06A;
+  --green: #2D6A4F;
+  --green2:#40916C;
+  --red:   #9B2335;
+  --cream: #F7F3EC;
+  --text:  #1A1A1A;
+  --muted: #6B6560;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy3);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9000;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--navy3); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* PROGRESS */
+.progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  z-index: 200; transition: width 0.1s;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.5rem 5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(7,22,40,0.97) 0%, transparent 100%);
+  backdrop-filter: blur(8px);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; color: var(--gold2); letter-spacing: 0.06em;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.62rem; font-weight: 400; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(247,243,236,0.45);
+  text-decoration: none; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  overflow: hidden;
+}
+.hero-left {
+  padding: 11rem 4rem 6rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  font-size: 0.58rem; font-weight: 400; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 36px; height: 1px; background: var(--gold);
+}
+.hero-h1 {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(2.8rem, 4.5vw, 5rem);
+  font-weight: 700; line-height: 1.0;
+  color: var(--cream); letter-spacing: -0.02em; margin-bottom: 0.8rem;
+}
+.hero-h1 em { font-style: italic; color: var(--gold2); }
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 300; font-style: italic;
+  color: rgba(247,243,236,0.55); line-height: 1.65;
+  max-width: 460px; margin-bottom: 3rem;
+}
+.hero-stats {
+  display: flex; gap: 3rem; margin-bottom: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(196,149,58,0.2);
+}
+.stat-num {
+  font-family: 'Cormorant', serif; font-size: 2.4rem; font-weight: 700;
+  color: var(--gold2); line-height: 1;
+}
+.stat-num.green { color: #52B788; }
+.stat-label {
+  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(247,243,236,0.35); margin-top: 0.3rem;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 1rem;
+  padding: 1rem 2rem; border: 1px solid var(--gold);
+  color: var(--gold); font-size: 0.62rem; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s; width: fit-content;
+}
+.hero-cta:hover { background: var(--gold); color: var(--navy3); }
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(44,106,79,0.12) 0%, rgba(11,31,58,0) 60%);
+}
+.hero-bg-text {
+  position: absolute; bottom: -2rem; right: -2rem;
+  font-family: 'Cormorant', serif; font-size: 18rem; font-weight: 700;
+  color: rgba(196,149,58,0.04); line-height: 1; letter-spacing: -0.05em;
+  user-select: none; pointer-events: none;
+}
+.hero-visual {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-badge {
+  border: 1px solid rgba(196,149,58,0.25);
+  padding: 2.5rem 3rem; text-align: center;
+  position: relative;
+}
+.hero-badge::before, .hero-badge::after {
+  content: ''; position: absolute;
+  width: 16px; height: 16px;
+  border-color: var(--gold); border-style: solid;
+}
+.hero-badge::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hero-badge::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.badge-pct {
+  font-family: 'Cormorant', serif; font-size: 5rem; font-weight: 700;
+  color: #52B788; line-height: 1; letter-spacing: -0.05em;
+}
+.badge-label {
+  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(247,243,236,0.4); margin-top: 0.5rem;
+}
+.badge-sub {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.95rem; color: rgba(247,243,236,0.5); margin-top: 0.3rem;
+}
+
+/* SECTIONS */
+section { position: relative; }
+.si { max-width: 1080px; margin: 0 auto; padding: 0 5rem; }
+
+/* DIVIDER */
+.section-divider {
+  height: 1px; background: rgba(196,149,58,0.12); margin: 0;
+}
+
+/* WHAT IS FIDC */
+.what-section { padding: 8rem 0; background: var(--navy2); }
+.what-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: start;
+}
+.what-left {}
+.section-tag {
+  font-size: 0.58rem; font-weight: 400; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem;
+}
+.section-tag::after {
+  content: ''; display: block; width: 40px; height: 1px;
+  background: rgba(196,149,58,0.4);
+}
+.section-h2 {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  font-weight: 700; color: var(--cream); line-height: 1.1;
+  letter-spacing: -0.02em; margin-bottom: 2rem;
+}
+.prose {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.12rem; font-weight: 400; line-height: 1.8;
+  color: rgba(247,243,236,0.65);
+}
+.prose strong { font-weight: 600; color: var(--cream); }
+.prose + .prose { margin-top: 1.2rem; }
+
+.callout {
+  border-left: 3px solid var(--gold);
+  padding: 1.4rem 1.8rem;
+  background: rgba(196,149,58,0.06);
+  margin: 2rem 0;
+}
+.callout p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic; line-height: 1.65;
+  color: rgba(247,243,236,0.8);
+}
+
+.what-right {}
+.structure-card {
+  border: 1px solid rgba(196,149,58,0.18);
+  padding: 2rem 2.2rem; margin-bottom: 1rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+.structure-card:hover {
+  border-color: rgba(196,149,58,0.45);
+  background: rgba(196,149,58,0.04);
+}
+.sc-label {
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.sc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 500; color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.sc-desc {
+  font-size: 0.8rem; font-weight: 300; color: rgba(247,243,236,0.45);
+  line-height: 1.6;
+}
+
+/* VANTAGENS */
+.vantagens-section { padding: 8rem 0; }
+.vant-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(196,149,58,0.1); margin-top: 3.5rem;
+}
+.vant-card {
+  background: var(--navy2); padding: 2.8rem 2.2rem;
+  transition: background 0.3s;
+}
+.vant-card:hover { background: rgba(196,149,58,0.06); }
+.vant-icon {
+  font-size: 1.4rem; margin-bottom: 1.2rem;
+}
+.vant-num {
+  font-family: 'Cormorant', serif; font-size: 3rem; font-weight: 700;
+  color: rgba(196,149,58,0.2); line-height: 1; margin-bottom: 0.5rem;
+}
+.vant-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 500; color: var(--cream);
+  margin-bottom: 0.8rem; line-height: 1.3;
+}
+.vant-desc {
+  font-size: 0.8rem; font-weight: 300; color: rgba(247,243,236,0.45);
+  line-height: 1.7;
+}
+
+/* COTAS */
+.cotas-section { padding: 8rem 0; background: var(--navy2); }
+.cotas-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3.5rem;
+}
+.cota-card {
+  padding: 2.5rem; border: 1px solid rgba(196,149,58,0.15);
+  position: relative; overflow: hidden;
+}
+.cota-card.senior { border-color: rgba(82,183,136,0.3); }
+.cota-card.junior { border-color: rgba(196,149,58,0.3); }
+.cota-badge {
+  display: inline-block; padding: 0.25rem 0.7rem;
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.cota-card.senior .cota-badge {
+  background: rgba(82,183,136,0.12); color: #52B788;
+  border: 1px solid rgba(82,183,136,0.3);
+}
+.cota-card.junior .cota-badge {
+  background: rgba(196,149,58,0.12); color: var(--gold2);
+  border: 1px solid rgba(196,149,58,0.3);
+}
+.cota-title {
+  font-family: 'Cormorant', serif; font-size: 2rem; font-weight: 700;
+  color: var(--cream); line-height: 1.1; margin-bottom: 1rem;
+}
+.cota-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; color: rgba(247,243,236,0.55); line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.cota-attrs { list-style: none; }
+.cota-attrs li {
+  display: flex; gap: 0.8rem; align-items: baseline;
+  padding: 0.5rem 0; border-bottom: 1px solid rgba(247,243,236,0.06);
+  font-size: 0.8rem; color: rgba(247,243,236,0.5); line-height: 1.4;
+}
+.cota-attrs li::before {
+  content: '·'; color: var(--gold); font-size: 1rem; flex-shrink: 0;
+}
+.cota-bg {
+  position: absolute; top: -1rem; right: -1rem;
+  font-family: 'Cormorant', serif; font-size: 8rem; font-weight: 700;
+  color: rgba(255,255,255,0.02); line-height: 1; user-select: none;
+}
+
+/* DRE SECTION */
+.dre-section { padding: 8rem 0; }
+.dre-intro {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  align-items: start; margin-bottom: 5rem;
+}
+.dre-table-wrap {
+  border: 1px solid rgba(196,149,58,0.15);
+  overflow: hidden; margin-top: 1rem;
+}
+.dre-table-header {
+  background: var(--navy); padding: 1rem 1.5rem;
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); border-bottom: 1px solid rgba(196,149,58,0.2);
+}
+.dre-table { width: 100%; border-collapse: collapse; }
+.dre-table td {
+  padding: 0.65rem 1rem; font-size: 0.78rem; font-weight: 300;
+  color: rgba(247,243,236,0.6); border-bottom: 1px solid rgba(247,243,236,0.04);
+  font-family: 'Jost', sans-serif;
+}
+.dre-table tr:hover td { background: rgba(196,149,58,0.03); }
+.dre-table td:first-child { color: rgba(247,243,236,0.45); font-size: 0.72rem; }
+.dre-table td.val { text-align: right; font-variant-numeric: tabular-nums; }
+.dre-table td.val.neg { color: rgba(247,100,100,0.7); }
+.dre-table td.val.pos { color: #52B788; }
+.dre-table td.val.highlight { color: var(--gold2); font-weight: 500; }
+.dre-section-row td {
+  background: rgba(196,149,58,0.08) !important;
+  color: var(--cream) !important; font-weight: 500 !important;
+  font-size: 0.8rem !important;
+}
+.dre-fidc-row td {
+  background: rgba(44,106,79,0.15) !important;
+  color: #52B788 !important; font-weight: 500 !important;
+}
+.dre-total-row td {
+  background: rgba(11,31,58,0.8) !important;
+  color: var(--cream) !important; font-weight: 500 !important;
+  border-top: 1px solid rgba(196,149,58,0.3) !important;
+}
+
+.impact-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  margin-top: 3rem;
+}
+.impact-card {
+  padding: 1.8rem; text-align: center;
+  border: 1px solid rgba(196,149,58,0.15);
+}
+.impact-card.positive { border-color: rgba(82,183,136,0.3); background: rgba(82,183,136,0.05); }
+.impact-card.negative-tax { border-color: rgba(196,149,58,0.3); background: rgba(196,149,58,0.05); }
+.impact-val {
+  font-family: 'Cormorant', serif; font-size: 2.2rem; font-weight: 700;
+  line-height: 1; margin-bottom: 0.4rem;
+}
+.impact-card.positive .impact-val { color: #52B788; }
+.impact-card.negative-tax .impact-val { color: var(--gold2); }
+.impact-label {
+  font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(247,243,236,0.35);
+}
+
+/* JORNADA */
+.jornada-section { padding: 8rem 0; background: var(--navy2); }
+.jornada-steps {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 0; margin-top: 4rem; position: relative;
+}
+.jornada-steps::before {
+  content: ''; position: absolute;
+  top: 2.5rem; left: calc(10% + 2rem); right: calc(10% + 2rem);
+  height: 1px; background: rgba(196,149,58,0.2); z-index: 0;
+}
+.jornada-step { text-align: center; position: relative; z-index: 1; padding: 0 1rem; }
+.step-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(196,149,58,0.4);
+  background: var(--navy2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--gold);
+}
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; font-weight: 500; color: var(--cream);
+  margin-bottom: 0.5rem; line-height: 1.3;
+}
+.step-desc {
+  font-size: 0.72rem; color: rgba(247,243,236,0.35); line-height: 1.5;
+}
+
+/* RECEITAS ADICIONAIS */
+.receitas-section { padding: 8rem 0; }
+.receitas-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: rgba(196,149,58,0.1); margin-top: 3.5rem;
+}
+.rec-card { background: var(--navy2); padding: 2.2rem 1.8rem; }
+.rec-card:hover { background: rgba(196,149,58,0.06); }
+.rec-num {
+  font-family: 'Cormorant', serif; font-size: 2.5rem; font-weight: 700;
+  color: rgba(196,149,58,0.2); line-height: 1; margin-bottom: 0.6rem;
+}
+.rec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-weight: 500; color: var(--cream);
+  margin-bottom: 0.5rem; line-height: 1.3;
+}
+.rec-desc {
+  font-size: 0.75rem; color: rgba(247,243,236,0.4); line-height: 1.6;
+}
+
+/* CTA FINAL */
+.cta-section {
+  padding: 8rem 0;
+  background: linear-gradient(135deg, rgba(44,106,79,0.08) 0%, var(--navy3) 50%);
+  border-top: 1px solid rgba(196,149,58,0.12);
+}
+.cta-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center;
+}
+.cta-left {}
+.cta-eyebrow {
+  font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+}
+.cta-title {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(2rem, 3vw, 3rem); font-weight: 700;
+  color: var(--cream); line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.cta-title em { font-style: italic; color: var(--gold2); }
+.cta-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: rgba(247,243,236,0.5); line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 2.2rem; border: 1px solid var(--gold);
+  color: var(--gold); font-size: 0.62rem; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s; cursor: pointer;
+  background: transparent;
+}
+.cta-btn:hover { background: var(--gold); color: var(--navy3); }
+
+/* FORM */
+.form-wrap { display: flex; flex-direction: column; gap: 1.2rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-label {
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(247,243,236,0.35);
+}
+.form-input {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(196,149,58,0.2);
+  padding: 0.85rem 1rem; font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--cream); outline: none;
+  transition: border-color 0.2s; width: 100%;
+}
+.form-input::placeholder { color: rgba(247,243,236,0.18); }
+.form-input:focus { border-color: var(--gold); background: rgba(196,149,58,0.04); }
+.form-textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+.form-error { font-size: 0.68rem; color: #E07070; min-height: 1rem; }
+.form-submit {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.4rem; background: transparent;
+  border: 1px solid var(--gold); color: var(--gold);
+  font-family: 'Jost', sans-serif; font-size: 0.62rem; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 0.5rem;
+}
+.form-submit:hover { background: var(--gold); color: var(--navy3); }
+.form-arrow { transition: transform 0.3s; }
+.form-submit:hover .form-arrow { transform: translateX(4px); }
+.form-success {
+  display: none; text-align: center; padding: 3rem 1rem;
+}
+.success-check {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem; font-size: 1.1rem; color: var(--gold);
+}
+.success-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+  color: var(--cream); margin-bottom: 0.6rem;
+}
+.success-text {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.95rem;
+  color: rgba(247,243,236,0.45); line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+  background: #040E1C; padding: 2.5rem 5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; color: rgba(247,243,236,0.3);
+}
+.footer-link {
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); text-decoration: none; opacity: 0.6; transition: opacity 0.2s;
+}
+.footer-link:hover { opacity: 1; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.rd1 { transition-delay: 0.1s; } .rd2 { transition-delay: 0.2s; } .rd3 { transition-delay: 0.3s; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 1.2rem 2rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 8rem 2rem 4rem; }
+  .hero-right { display: none; }
+  .si { padding: 0 2rem; }
+  .what-grid, .dre-intro, .cotas-grid, .cta-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .vant-grid, .receitas-grid { grid-template-columns: 1fr; }
+  .jornada-steps { grid-template-columns: 1fr; gap: 2rem; }
+  .jornada-steps::before { display: none; }
+  .impact-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="pb"></div>
+
+<nav>
+  <div class="nav-logo">André Finguer</div>
+  <ul class="nav-links">
+    <li><a href="#oque">O que é</a></li>
+    <li><a href="#vantagens">Vantagens</a></li>
+    <li><a href="#cotas">Cotas</a></li>
+    <li><a href="#impacto">Impacto DRE</a></li>
+    <li><a href="#jornada">Jornada</a></li>
+    <li><a href="#contato">Fale comigo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">Instrumento Financeiro Estratégico</div>
+    <h1 class="hero-h1 reveal rd1">
+      FIDC<br><em>Proprietário</em><br>para Grupos<br>Empresariais
+    </h1>
+    <p class="hero-sub reveal rd2">
+      Como estruturar um fundo de recebíveis dedicado ao seu grupo e transformar dívida tributária em capital próprio rentável.
+    </p>
+    <div class="hero-stats reveal rd2">
+      <div>
+        <div class="stat-num green">27%</div>
+        <div class="stat-label">Redução de tributos</div>
+      </div>
+      <div>
+        <div class="stat-num">R$ 9,6M</div>
+        <div class="stat-label">Economia em impostos</div>
+      </div>
+      <div>
+        <div class="stat-num green">3x</div>
+        <div class="stat-label">Frentes de ganho</div>
+      </div>
+    </div>
+    <a href="#contato" class="hero-cta reveal rd3">
+      Quero estruturar meu FIDC <span>→</span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">FIDC</div>
+    <div class="hero-visual">
+      <div class="hero-badge">
+        <div class="badge-pct">−27%</div>
+        <div class="badge-label">em carga tributária</div>
+        <div class="badge-sub">caso real — grupo empresarial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- O QUE É -->
+<section class="what-section" id="oque">
+  <div class="si">
+    <div class="what-grid">
+      <div class="what-left reveal">
+        <div class="section-tag">Conceito</div>
+        <h2 class="section-h2">O que é um FIDC<br>Proprietário?</h2>
+        <p class="prose">
+          Um <strong>FIDC Proprietário</strong> é um Fundo de Investimento em Direitos Creditórios constituído exclusivamente para ceder e adquirir os recebíveis gerados pelas empresas do próprio grupo do empresário.
+        </p>
+        <p class="prose">
+          Em vez de o grupo vender seus recebíveis para um banco ou fundo externo — e pagar spread sobre essa operação — o empresário cria o seu próprio veículo financeiro. O grupo cede os recebíveis ao FIDC, o FIDC antecipa os recursos e o retorno vai para o próprio dono na forma de rendimento de cota.
+        </p>
+        <div class="callout">
+          <p>Na prática, o empresário para de pagar juros para o banco e começa a receber esses juros para si mesmo — com eficiência tributária sobre o resultado.</p>
+        </div>
+        <p class="prose">
+          O instrumento é regulado pela <strong>CVM</strong> e tem sido utilizado por grupos com faturamento a partir de R$ 30–50 milhões ao ano que possuem carteira relevante de recebíveis — duplicatas, CCBs, contratos de prestação de serviço, mensalidades, entre outros.
+        </p>
+      </div>
+      <div class="what-right reveal rd1">
+        <div class="structure-card">
+          <div class="sc-label">Passo 1</div>
+          <div class="sc-title">Empresa do grupo cede recebíveis</div>
+          <div class="sc-desc">As empresas do grupo transferem suas carteiras de recebíveis (duplicatas, contratos, CCBs) ao FIDC mediante cessão onerosa.</div>
+        </div>
+        <div class="structure-card">
+          <div class="sc-label">Passo 2</div>
+          <div class="sc-title">FIDC antecipa os recursos</div>
+          <div class="sc-desc">O fundo paga às empresas o valor dos recebíveis com desconto — equivalente ao custo de capital do grupo, mas que agora fica dentro do veículo.</div>
+        </div>
+        <div class="structure-card">
+          <div class="sc-label">Passo 3</div>
+          <div class="sc-title">Rendimento vai para as cotas</div>
+          <div class="sc-desc">A diferença entre o valor pago e o valor recebido dos devedores é o rendimento do fundo — que remunera as cotas detidas pelo grupo.</div>
+        </div>
+        <div class="structure-card">
+          <div class="sc-label">Resultado</div>
+          <div class="sc-title">Tributação sobre lucro reduzida</div>
+          <div class="sc-desc">A despesa financeira com o FIDC reduz o LAJIR das empresas cedentes, diminuindo a base de IR/CSLL — gerando economia tributária real e mensurável.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- VANTAGENS -->
+<section class="vantagens-section" id="vantagens">
+  <div class="si">
+    <div class="reveal">
+      <div class="section-tag">Por que estruturar</div>
+      <h2 class="section-h2">As vantagens do modelo proprietário</h2>
+    </div>
+    <div class="vant-grid">
+      <div class="vant-card reveal">
+        <div class="vant-num">01</div>
+        <div class="vant-title">Redução da carga tributária</div>
+        <div class="vant-desc">A despesa financeira com o FIDC reduz o LAIR das empresas cedentes, diminuindo diretamente IR, CSLL e os tributos sobre o lucro. No caso estudado, a redução foi de 27% na carga total do grupo.</div>
+      </div>
+      <div class="vant-card reveal rd1">
+        <div class="vant-num">02</div>
+        <div class="vant-title">Rentabilidade da cota sênior</div>
+        <div class="vant-desc">O rendimento que antes ia para o banco agora remunera as cotas do próprio grupo. A cota sênior oferece retorno previsível e competitivo, com tributação diferenciada (alíquota regressiva de IR).</div>
+      </div>
+      <div class="vant-card reveal rd2">
+        <div class="vant-num">03</div>
+        <div class="vant-title">Capital de giro estruturado</div>
+        <div class="vant-desc">O FIDC provê capital de giro sistemático ao grupo com custo de capital definido internamente — eliminando dependência de linhas bancárias com spread elevado.</div>
+      </div>
+      <div class="vant-card reveal">
+        <div class="vant-num">04</div>
+        <div class="vant-title">Novas fontes de receita</div>
+        <div class="vant-desc">Com a estrutura montada, o FIDC pode operar além do grupo: consignado para funcionários, financiamento a fornecedores e clientes — gerando receita financeira adicional.</div>
+      </div>
+      <div class="vant-card reveal rd1">
+        <div class="vant-num">05</div>
+        <div class="vant-title">Proteção patrimonial</div>
+        <div class="vant-desc">Os recebíveis cedidos saem do balanço das empresas operacionais e ficam segregados no fundo — protegidos de eventuais contingências jurídicas e tributárias das empresas do grupo.</div>
+      </div>
+      <div class="vant-card reveal rd2">
+        <div class="vant-num">06</div>
+        <div class="vant-title">Instrumento de captação</div>
+        <div class="vant-desc">A cota sênior pode ser distribuída a investidores externos — transformando o FIDC em uma fonte alternativa de captação de recursos para o grupo a custo competitivo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- COTAS -->
+<section class="cotas-section" id="cotas">
+  <div class="si">
+    <div class="reveal">
+      <div class="section-tag">Estrutura</div>
+      <h2 class="section-h2">Modelos de cotas</h2>
+    </div>
+    <div class="cotas-grid">
+      <div class="cota-card senior reveal">
+        <div class="cota-bg">S</div>
+        <div class="cota-badge">Cota Sênior</div>
+        <div class="cota-title">Preferência e<br>menor risco</div>
+        <div class="cota-desc">Tem prioridade no recebimento dos rendimentos e no resgate de principal. É a cota de menor risco e mais indicada para distribuição a investidores externos ou para o próprio grupo como instrumento de reserva.</div>
+        <ul class="cota-attrs">
+          <li>Prioridade no fluxo de caixa do fundo</li>
+          <li>Rentabilidade definida: CDI + spread ou % CDI</li>
+          <li>Pode ser distribuída a investidores qualificados</li>
+          <li>IR regressivo (de 22,5% a 15% conforme prazo)</li>
+          <li>Ideal para sócio investidor passivo</li>
+        </ul>
+      </div>
+      <div class="cota-card junior reveal rd1">
+        <div class="cota-bg">J</div>
+        <div class="cota-badge">Cota Júnior / Subordinada</div>
+        <div class="cota-title">Subordinação e<br>maior retorno</div>
+        <div class="cota-desc">Subordinada à cota sênior — absorve primeiro as perdas da carteira, mas captura o excesso de spread gerado pelo fundo. É a cota estratégica para o grupo: onde fica o ganho real da estrutura.</div>
+        <ul class="cota-attrs">
+          <li>Subordinada à sênior no fluxo de recebimento</li>
+          <li>Captura o excesso de spread da carteira</li>
+          <li>Normalmente retida pelo grupo empresarial</li>
+          <li>Maior exposição a risco — maior retorno potencial</li>
+          <li>Equivale ao capital próprio do FIDC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout reveal" style="margin-top:2rem">
+      <p>Na estrutura proprietária típica, o grupo retém 100% das cotas júnior e parte das cotas sênior — capturando tanto o benefício tributário quanto o rendimento da carteira de recebíveis.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- IMPACTO DRE -->
+<section class="dre-section" id="impacto">
+  <div class="si">
+    <div class="dre-intro">
+      <div class="reveal">
+        <div class="section-tag">Estudo de Caso Real</div>
+        <h2 class="section-h2">O efeito real<br>no balanço</h2>
+        <p class="prose">
+          O estudo a seguir mostra o impacto do FIDC proprietário na DRE consolidada de um grupo empresarial real com três empresas. Os números comparam o cenário <strong>sem FIDC</strong> e <strong>com FIDC</strong> para cada empresa e para o grupo consolidado.
+        </p>
+        <p class="prose" style="margin-top:1rem">
+          O mecanismo é direto: a despesa financeira com o FIDC reduz o LAIR de cada empresa, gerando menor base de cálculo para IR, CSLL e demais tributos sobre lucro.
+        </p>
+        <div class="callout" style="margin-top:1.5rem">
+          <p>O resultado consolidado foi uma economia de R$ 9,58 milhões em tributos — uma redução de <strong>27% na carga total</strong> do grupo em um único exercício.</p>
+        </div>
+      </div>
+      <div class="reveal rd1">
+        <div class="impact-cards">
+          <div class="impact-card positive">
+            <div class="impact-val">−27%</div>
+            <div class="impact-label">Redução de tributos</div>
+          </div>
+          <div class="impact-card negative-tax">
+            <div class="impact-val">R$9,6M</div>
+            <div class="impact-label">Economia no ano</div>
+          </div>
+          <div class="impact-card positive">
+            <div class="impact-val">+R$8,2M</div>
+            <div class="impact-label">Ganho no lucro líquido</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem; padding:1.5rem; border: 1px solid rgba(196,149,58,0.2);">
+          <div style="font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem">Tributos apurados — Consolidado</div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0.5rem 0; border-bottom:1px solid rgba(247,243,236,0.06)">
+            <span style="font-size:0.78rem; color:rgba(247,243,236,0.5)">Sem FIDC</span>
+            <span style="font-family:'Cormorant',serif; font-size:1.3rem; color:rgba(220,100,100,0.8)">R$ 11,72M</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0.5rem 0; border-bottom:1px solid rgba(247,243,236,0.06)">
+            <span style="font-size:0.78rem; color:rgba(247,243,236,0.5)">Com FIDC</span>
+            <span style="font-family:'Cormorant',serif; font-size:1.3rem; color:#52B788">R$ 8,46M</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0.8rem 0">
+            <span style="font-size:0.78rem; color:var(--gold2); font-weight:500">Economia gerada</span>
+            <span style="font-family:'Cormorant',serif; font-size:1.6rem; color:var(--gold2); font-weight:700">R$ 3,26M</span>
+          </div>
+          <div style="font-size:0.65rem; color:rgba(247,243,236,0.25); margin-top:0.3rem">* Apenas no impacto tributário direto. Não inclui rentabilidade da cota e receitas adicionais.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRE TABLE -->
+    <div class="reveal">
+      <div style="font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem">
+        DRE Consolidada 2025 — Simulação de Impacto
+      </div>
+      <div class="dre-table-wrap">
+        <div class="dre-table-header">Demonstração de Resultado — Grupo Consolidado (R$)</div>
+        <table class="dre-table">
+          <thead>
+            <tr style="background:rgba(196,149,58,0.08)">
+              <td style="color:rgba(247,243,236,0.4); font-size:0.65rem; letter-spacing:0.1em">Linha DRE</td>
+              <td class="val" style="color:rgba(247,243,236,0.4); font-size:0.65rem; letter-spacing:0.1em">Sem FIDC</td>
+              <td class="val" style="color:rgba(247,243,236,0.4); font-size:0.65rem; letter-spacing:0.1em">Com FIDC</td>
+              <td class="val" style="color:rgba(247,243,236,0.4); font-size:0.65rem; letter-spacing:0.1em">Variação</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Receita Operacional Bruta</td><td class="val">413.958.158</td><td class="val">413.958.158</td><td class="val">—</td></tr>
+            <tr><td>(-) Devoluções de Vendas</td><td class="val neg">(83.849.495)</td><td class="val neg">(83.849.495)</td><td class="val">—</td></tr>
+            <tr class="dre-section-row"><td>Receita Operacional Líquida</td><td class="val">330.108.663</td><td class="val">330.108.663</td><td class="val">—</td></tr>
+            <tr><td>(-) CPV</td><td class="val neg">(209.325.324)</td><td class="val neg">(209.325.324)</td><td class="val">—</td></tr>
+            <tr class="dre-section-row"><td>Lucro Operacional Bruto</td><td class="val">120.783.338</td><td class="val">120.783.338</td><td class="val">—</td></tr>
+            <tr><td>Despesas Operacionais</td><td class="val neg">(99.484.088)</td><td class="val neg">(99.484.088)</td><td class="val">—</td></tr>
+            <tr class="dre-section-row"><td>LAJIR</td><td class="val">21.299.250</td><td class="val">21.299.250</td><td class="val">—</td></tr>
+            <tr><td>Resultado Financeiro Líquido</td><td class="val neg">(1.527.392)</td><td class="val neg">(11.111.204)</td><td class="val neg">−9.583.812</td></tr>
+            <tr class="dre-fidc-row"><td>↳ Despesas Financeiras FIDC</td><td class="val">—</td><td class="val neg">(9.583.812)</td><td class="val neg highlight">−9.583.812</td></tr>
+            <tr><td>Outras Receitas/Despesas</td><td class="val">7.225.129</td><td class="val">7.225.129</td><td class="val">—</td></tr>
+            <tr class="dre-section-row"><td>LAIR (base de IR/CSLL)</td><td class="val">34.537.586</td><td class="val pos">24.953.774</td><td class="val pos">−9.583.812</td></tr>
+            <tr><td>(-) IRPJ 15%</td><td class="val neg">(5.180.638)</td><td class="val neg pos">(3.743.066)</td><td class="val pos">+1.437.572</td></tr>
+            <tr><td>(-) IRPJ adicional 10%</td><td class="val neg">(3.429.759)</td><td class="val neg pos">(2.471.377)</td><td class="val pos">+958.382</td></tr>
+            <tr><td>(-) CSLL 9%</td><td class="val neg">(3.108.383)</td><td class="val neg pos">(2.245.840)</td><td class="val pos">+862.543</td></tr>
+            <tr class="dre-fidc-row"><td>Tributos Apurados (% do LAIR)</td><td class="val">R$ 11,72M — 40%</td><td class="val">R$ 8,46M — 27%</td><td class="val highlight">−R$ 3,26M</td></tr>
+            <tr class="dre-total-row"><td>Lucro Líquido no Período</td><td class="val">22.866.807</td><td class="val pos">16.541.491</td><td class="val neg">*</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:0.65rem; color:rgba(247,243,236,0.2); margin-top:0.8rem; line-height:1.6">
+        * O lucro líquido cai no consolidado porque as despesas financeiras do FIDC aparecem nas empresas cedentes — mas o rendimento correspondente vai para as cotas do fundo, retido pelo grupo. O ganho real é: economia tributária de R$ 3,26M + rendimento das cotas (~R$ 9,6M) = ganho total superior ao cenário sem FIDC.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- RECEITAS ADICIONAIS -->
+<section class="receitas-section" id="receitas">
+  <div class="si">
+    <div class="reveal">
+      <div class="section-tag">Além da eficiência tributária</div>
+      <h2 class="section-h2">Outras frentes de receita<br>que o FIDC viabiliza</h2>
+    </div>
+    <div class="receitas-grid">
+      <div class="rec-card reveal">
+        <div class="rec-num">01</div>
+        <div class="rec-title">Crédito Consignado</div>
+        <div class="rec-desc">O FIDC pode originar crédito consignado para os colaboradores das empresas do grupo — gerando receita financeira com risco baixíssimo (desconto em folha).</div>
+      </div>
+      <div class="rec-card reveal rd1">
+        <div class="rec-num">02</div>
+        <div class="rec-title">Financiamento a Fornecedores</div>
+        <div class="rec-desc">O grupo pode oferecer antecipação de pagamento a fornecedores através do FIDC, negociando descontos comerciais superiores ao custo do capital do fundo.</div>
+      </div>
+      <div class="rec-card reveal rd2">
+        <div class="rec-num">03</div>
+        <div class="rec-title">Financiamento a Clientes</div>
+        <div class="rec-desc">O FIDC pode financiar diretamente os clientes do grupo para compras a prazo — aumentando vendas e capturando a margem financeira que antes ia para bancos.</div>
+      </div>
+      <div class="rec-card reveal rd3">
+        <div class="rec-num">04</div>
+        <div class="rec-title">Captação de Investidores</div>
+        <div class="rec-desc">As cotas sênior podem ser distribuídas a investidores qualificados externos — transformando o FIDC em fonte de captação diversificada para o grupo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- JORNADA -->
+<section class="jornada-section" id="jornada">
+  <div class="si">
+    <div class="reveal">
+      <div class="section-tag">Como estruturamos</div>
+      <h2 class="section-h2">A jornada de implementação</h2>
+    </div>
+    <div class="jornada-steps">
+      <div class="jornada-step reveal">
+        <div class="step-circle">01</div>
+        <div class="step-title">Diagnóstico e Viabilidade</div>
+        <div class="step-desc">Análise do volume de recebíveis, DRE e potencial de economia tributária do grupo.</div>
+      </div>
+      <div class="jornada-step reveal rd1">
+        <div class="step-circle">02</div>
+        <div class="step-title">Estruturação Jurídica</div>
+        <div class="step-desc">Constituição do FIDC, definição de cotas, regulamento e contratos de cessão.</div>
+      </div>
+      <div class="jornada-step reveal rd2">
+        <div class="step-circle">03</div>
+        <div class="step-title">Registro na CVM</div>
+        <div class="step-desc">Protocolo e aprovação pela Comissão de Valores Mobiliários. Prazo médio de 60–90 dias.</div>
+      </div>
+      <div class="jornada-step reveal rd3">
+        <div class="step-circle">04</div>
+        <div class="step-title">Operacionalização</div>
+        <div class="step-desc">Início das cessões, gestão da carteira e relatórios periódicos do fundo.</div>
+      </div>
+      <div class="jornada-step reveal" style="transition-delay:0.4s">
+        <div class="step-circle">05</div>
+        <div class="step-title">Expansão</div>
+        <div class="step-desc">Ativação de novas frentes: consignado, fornecedores, captação externa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA + FORM -->
+<section class="cta-section" id="contato">
+  <div class="si">
+    <div class="cta-inner">
+      <div class="cta-left reveal">
+        <div class="cta-eyebrow">Fale comigo</div>
+        <h2 class="cta-title">Vamos avaliar<br>o potencial do<br>seu <em>grupo</em></h2>
+        <p class="cta-text">
+          A primeira etapa é um diagnóstico: analisamos o volume de recebíveis, a DRE do grupo e simulamos o impacto real do FIDC proprietário na sua carga tributária.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:0.8rem">
+          <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.78rem; color:rgba(247,243,236,0.45); font-family:'Cormorant Garamond',serif">
+            <span style="color:var(--gold)">◈</span> Diagnóstico inicial gratuito e confidencial
+          </div>
+          <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.78rem; color:rgba(247,243,236,0.45); font-family:'Cormorant Garamond',serif">
+            <span style="color:var(--gold)">◈</span> Simulação real com os dados do seu grupo
+          </div>
+          <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.78rem; color:rgba(247,243,236,0.45); font-family:'Cormorant Garamond',serif">
+            <span style="color:var(--gold)">◈</span> Indicado para grupos com faturamento a partir de R$ 30M/ano
+          </div>
+        </div>
+      </div>
+      <div class="reveal rd1">
+        <div class="form-wrap" id="formWrap">
+          <div class="form-group">
+            <label class="form-label">Nome completo</label>
+            <input type="text" class="form-input" id="f-nome" placeholder="Seu nome completo">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Melhor e-mail</label>
+            <input type="email" class="form-input" id="f-email" placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Melhor WhatsApp</label>
+            <input type="tel" class="form-input" id="f-whats" placeholder="+55 (00) 00000-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Conte brevemente sobre seu grupo</label>
+            <textarea class="form-input form-textarea" id="f-msg" placeholder="Segmento, faturamento aproximado, principais tipos de recebíveis..."></textarea>
+          </div>
+          <div class="form-error" id="fErr"></div>
+          <button class="form-submit" onclick="enviar()">
+            <span>Solicitar diagnóstico</span>
+            <span class="form-arrow">→</span>
+          </button>
+        </div>
+        <div class="form-success" id="fOk">
+          <div class="success-check">✓</div>
+          <div class="success-title">Mensagem enviada</div>
+          <p class="success-text">Você será redirecionado para o WhatsApp em instantes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">André Finguer · Gestão Patrimonial Integrada</div>
+  <a href="https://andrefinguer.substack.com" class="footer-link">andrefinguer.substack.com</a>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('pb').style.width = pct + '%';
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+setTimeout(() => {
+  document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+}, 100);
+
+function enviar() {
+  const nome  = document.getElementById('f-nome').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const whats = document.getElementById('f-whats').value.trim();
+  const msg   = document.getElementById('f-msg').value.trim();
+  const err   = document.getElementById('fErr');
+  if (!nome)  { err.textContent = 'Informe seu nome.'; return; }
+  if (!email) { err.textContent = 'Informe seu e-mail.'; return; }
+  if (!whats) { err.textContent = 'Informe seu WhatsApp.'; return; }
+  if (!msg)   { err.textContent = 'Conte um pouco sobre seu grupo.'; return; }
+  err.textContent = '';
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('fOk').style.display = 'block';
+  const txt = `Olá André, vim pela página do FIDC Proprietário.\n\n*Nome:* ${nome}\n*E-mail:* ${email}\n*WhatsApp:* ${whats}\n\n*Sobre o grupo:*\n${msg}`;
+  setTimeout(() => window.open(`https://wa.me/5547988544714?text=${encodeURIComponent(txt)}`, '_blank'), 1800);
+}
+</script>
+</body>
+</html>
